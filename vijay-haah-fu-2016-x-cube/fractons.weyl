@@ -1,0 +1,18 @@
+model  X-cube excitation around a vertical edge
+
+given  Λ : open chain of 34 sites
+given  σ : qubit on vertices(Λ)
+
+define A ≔ σˣ_1 σˣ_2 σˣ_4 σˣ_5 σˣ_10 σˣ_12 σˣ_22 σˣ_23 σˣ_16 σˣ_18 σˣ_28 σˣ_29
+define B ≔ σˣ_2 σˣ_3 σˣ_5 σˣ_6 σˣ_11 σˣ_13 σˣ_23 σˣ_24 σˣ_17 σˣ_19 σˣ_29 σˣ_30
+define C ≔ σˣ_4 σˣ_5 σˣ_7 σˣ_8 σˣ_12 σˣ_14 σˣ_25 σˣ_26 σˣ_18 σˣ_20 σˣ_31 σˣ_32
+define D ≔ σˣ_5 σˣ_6 σˣ_8 σˣ_9 σˣ_13 σˣ_15 σˣ_26 σˣ_27 σˣ_19 σˣ_21 σˣ_32 σˣ_33
+define XZ ≔ σᶻ_12 σᶻ_13 σᶻ_5 σᶻ_34
+define YZ ≔ σᶻ_23 σᶻ_26 σᶻ_5 σᶻ_34
+define XY ≔ σᶻ_12 σᶻ_13 σᶻ_23 σᶻ_26
+define H ≔ −A − B − C − D − XZ − YZ − XY
+
+claim  XZ YZ XY = 1
+claim  [H, XZ] = 0 and [H, YZ] = 0 and [H, XY] = 0
+claim  σᶻ_5 H σᶻ_5 = H + 2 (A + B + C + D)
+claim  σˣ_5 H σˣ_5 = H + 2 (XZ + YZ)

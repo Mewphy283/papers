@@ -1,0 +1,19 @@
+model  Spin-one XY scar tower on a bond
+
+given  Λ : open chain of 2 sites
+given  S : spin-1 on vertices(Λ)
+given  J, D, h : real number
+
+define Z ≔ Sᶻ_1 + Sᶻ_2
+define K ≔ Sᶻ_1 Sᶻ_1 + Sᶻ_2 Sᶻ_2
+define H₀ ≔ J (Sˣ_1 Sˣ_2 + Sʸ_1 Sʸ_2) + D K
+define V ≔ h Z
+define R ≔ (S⁺_1 S⁺_1 − S⁺_2 S⁺_2) / 2
+define Ω ≔ S⁻_1 S⁻_1 S⁻_2 S⁻_2 / 4
+
+claim  [R, R†] = Z
+claim  [Z, R] = 2 R
+claim  [H₀, V] = 0
+claim  H₀ Ω = 2 D Ω and H₀ R Ω = 2 D R Ω and H₀ R R Ω = 2 D R R Ω
+claim  Z Ω = −2 Ω and Z R Ω = 0 and Z R R Ω = 2 R R Ω
+claim  R† R† R R Ω = 4 Ω

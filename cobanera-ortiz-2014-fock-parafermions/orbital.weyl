@@ -1,0 +1,17 @@
+model  One order-three Fock parafermion on the 00, 01, 10 subspace
+
+given  Λ : open chain of 2 sites
+given  σ : qubit on vertices(Λ)
+
+define V ≔ (1 + σᶻ_1) (1 + σᶻ_2) / 4
+define L ≔ σˣ_2 V
+define R ≔ σˣ_1 V
+define P ≔ V + L L† + R R†
+define C ≔ V L† + L R†
+define N ≔ C† C + C† C† C C
+
+claim  C C C = 0
+claim  C† C + C C C† C† = P
+claim  C† C† C C + C C† = P
+claim  N = L L† + 2 R R†
+claim  [N, C] = −C

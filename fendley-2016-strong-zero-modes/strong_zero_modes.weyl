@@ -16,30 +16,27 @@
 --     by Jz^8), satisfying [H_fixed, Psi_L4] = 0, [P, Psi_L4]_+ = 0, and Psi_L4† = Psi_L4.
 --
 -- Scope & modeling notes:
---   * Finite open chain of N = 5 sites; Majorana operators a_j, b_j (a_j^2 = b_j^2 = 1) are encoded
---     via 5 complex fermion modes c_j so CAR/parity normal ordering stays compact (2^N parity terms).
 --   * All rational coupling factors 1 / Jz^k are cleared by multiplying through by Jz^2 (iterative
 --     sector & free-fermion limit) or Jz^8 (exact L = 4 fixed-boundary symmetry).
 model  Fendley (2016): strong zero modes in the XYZ / interacting Majorana chain
 
 given  Λ : open chain of 5 sites
-given  c : fermion on vertices(Λ)
+given  σ : qubit on vertices(Λ)
 given  Jx, Jy, Jz : real number
 
--- Majorana operators (Jordan-Wigner Convention A: sigma^x_j = -i a_j b_j = 1 - 2 c†_j c_j)
-define a₁ ≔ c_1 + c†_1
-define a₂ ≔ c_2 + c†_2
-define a₃ ≔ c_3 + c†_3
-define a₄ ≔ c_4 + c†_4
-define a₅ ≔ c_5 + c†_5
-define b₁ ≔ −i (c_1 − c†_1)
-define b₂ ≔ −i (c_2 − c†_2)
-define b₃ ≔ −i (c_3 − c†_3)
-define b₄ ≔ −i (c_4 − c†_4)
-define b₅ ≔ −i (c_5 − c†_5)
+define a₁ ≔ σᶻ_1
+define b₁ ≔ −σʸ_1
+define a₂ ≔ σˣ_1 σᶻ_2
+define b₂ ≔ −σˣ_1 σʸ_2
+define a₃ ≔ σˣ_1 σˣ_2 σᶻ_3
+define b₃ ≔ −σˣ_1 σˣ_2 σʸ_3
+define a₄ ≔ σˣ_1 σˣ_2 σˣ_3 σᶻ_4
+define b₄ ≔ −σˣ_1 σˣ_2 σˣ_3 σʸ_4
+define a₅ ≔ σˣ_1 σˣ_2 σˣ_3 σˣ_4 σᶻ_5
+define b₅ ≔ −σˣ_1 σˣ_2 σˣ_3 σˣ_4 σʸ_5
 
--- Global fermion parity P = D_x = prod_{j=1}^5 (1 - 2 c†_j c_j)
-define P ≔ (1 − 2 c†_1 c_1) (1 − 2 c†_2 c_2) (1 − 2 c†_3 c_3) (1 − 2 c†_4 c_4) (1 − 2 c†_5 c_5)
+define c ≔ (a₁ + i b₁) / 2
+define P ≔ −i a₁ b₁ a₂ b₂ a₃ b₃ a₄ b₄ a₅ b₅
 
 -- Eq. (1): XYZ / interacting Majorana chain H = V + T
 define V ≔ −i Jz (b₁ a₂ + b₂ a₃ + b₃ a₄ + b₄ a₅)
@@ -56,12 +53,16 @@ claim  a₅ a₅ = 1
 claim  b₅ b₅ = 1
 claim  [a₁, b₁]₊ = 0
 claim  [a₁, a₂]₊ = 0
-claim  −i a₁ b₁ = 1 − 2 c†_1 c_1
-claim  P : Hermitian
+claim  −i a₁ b₁ = 1 − 2 c† c
+claim  P = σˣ_1 σˣ_2 σˣ_3 σˣ_4 σˣ_5
+claim  P† = P
 claim  P P = 1
-claim  V : Hermitian
-claim  T : Hermitian
-claim  H : Hermitian
+claim  V† = V
+claim  T† = T
+claim  T_x = Jx (σˣ_1 σˣ_2 + σˣ_2 σˣ_3 + σˣ_3 σˣ_4 + σˣ_4 σˣ_5)
+claim  T_y = Jy (σʸ_1 σʸ_2 + σʸ_2 σʸ_3 + σʸ_3 σʸ_4 + σʸ_4 σʸ_5)
+claim  V = Jz (σᶻ_1 σᶻ_2 + σᶻ_2 σᶻ_3 + σᶻ_3 σᶻ_4 + σᶻ_4 σᶻ_5)
+claim  H† = H
 claim  [H, P] = 0
 
 -- Eq. (4): Free-fermion limit (Jx = 0), exact SZM on odd L = 5 (cleared by Jz^2)

@@ -1,0 +1,16 @@
+model  Majorana doubling at a three-wire junction
+
+given  Λ : open chain of 4 sites
+given  γ : Majorana on vertices(Λ)
+given  a, b, c : real number
+
+define H ≔ −i (a γ_1 γ_2 + b γ_2 γ_3 + c γ_3 γ_1)
+define Γ ≔ −i γ_1 γ_2 γ_3
+define P ≔ −γ_1 γ_2 γ_3 γ_4
+
+claim  Γ : Hermitian
+claim  Γ Γ = 1
+claim  [Γ, P]₊ = 0
+claim  [Γ, H] = 0 and [P, H] = 0
+claim  H H = a a + b b + c c
+claim  Γ H = a γ_3 + b γ_1 + c γ_2

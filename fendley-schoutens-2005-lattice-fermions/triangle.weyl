@@ -1,0 +1,20 @@
+model  Hard-core supercharge on one triangle
+
+given  Λ : ring of 3 sites
+given  c : fermion on vertices(Λ)
+
+define P₁ ≔ 1 − c†_1 c_1
+define P₂ ≔ 1 − c†_2 c_2
+define P₃ ≔ 1 − c†_3 c_3
+define V ≔ P₁ P₂ P₃
+define A ≔ c†_1 P₂ P₃
+define B ≔ c†_2 P₁ P₃
+define C ≔ c†_3 P₁ P₂
+define Q ≔ A + B + C
+define T ≔ A B† + B C† + C A†
+define H ≔ T + T† + P₁ P₂ + P₂ P₃ + P₃ P₁
+define G ≔ A A† + B B† + C C† − Q Q† / 3
+
+claim  Q Q = 0 and [Q, Q†]₊ = H
+claim  G G = G and H G = 0
+claim  G (A − B) V = (A − B) V and G (B − C) V = (B − C) V

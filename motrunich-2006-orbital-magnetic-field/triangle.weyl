@@ -1,0 +1,21 @@
+model  Third-order virtual hopping through a triangle with hoppings r, s and u + i v
+
+given  Λ : open chain of 3 sites
+given  c↑, c↓ : fermion on vertices(Λ)
+given  r, s, u, v : real number
+
+define A ≔ r c↑†_1 c↑_2 + s c↑†_2 c↑_3 + (u + i v) c↑†_3 c↑_1
+define B ≔ r c↓†_1 c↓_2 + s c↓†_2 c↓_3 + (u + i v) c↓†_3 c↓_1
+define T ≔ −A − B − A† − B†
+define D ≔ Σ_i c↑†_i c↑_i c↓†_i c↓_i
+define F ≔ c↑†_1 c↑_1 c↑†_2 c↑_2 c↑†_3 c↑_3 (1 − c↓†_1 c↓_1) (1 − c↓†_2 c↓_2) (1 − c↓†_3 c↓_3)
+define X ≔ c↓†_1 c↑_1 F
+define Y ≔ c↓†_2 c↑_2 F
+define Z ≔ c↓†_3 c↑_3 F
+define P ≔ X X† + Y Y† + Z Z†
+
+claim  P T P = 0
+claim  D T P = T P
+claim  P T T T X = 6 i r s v (Y − Z)
+claim  P T T T Y = 6 i r s v (Z − X)
+claim  P T T T Z = 6 i r s v (X − Y)

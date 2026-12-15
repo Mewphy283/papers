@@ -1,0 +1,21 @@
+model  Hirsch bond with staggered pair creation
+
+given  Λ : open chain of 2 sites
+given  c↑, c↓ : fermion on vertices(Λ)
+given  t, X, U, μ : real number
+
+define A ≔ c↑†_1 c↑_1
+define B ≔ c↓†_1 c↓_1
+define C ≔ c↑†_2 c↑_2
+define D ≔ c↓†_2 c↓_2
+define T ≔ c↑†_1 c↑_2
+define S ≔ c↓†_1 c↓_2
+define H ≔ (X (B + D) − t) (T + T†) + (X (A + C) − t) (S + S†) + U (A B + C D) − μ (A + B + C + D)
+define E ≔ c↑†_1 c↓†_1 − c↑†_2 c↓†_2
+define V ≔ (1 − A) (1 − B) (1 − C) (1 − D)
+define R ≔ (H E − E H − (U − 2 μ) E) c↑†_1 V
+
+claim  H : Hamiltonian
+claim  H E V = (U − 2 μ) E V
+claim  H E E V = 2 (U − 2 μ) E E V
+claim  R† R = 4 X X V

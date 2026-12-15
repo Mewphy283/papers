@@ -1,0 +1,19 @@
+model  Three-state parafermion braid representation
+
+given  Λ : open chain of 4 sites
+given  χ : ℤ_3 parafermion on vertices(Λ)
+
+define ω ≔ χ_1 χ_2 χ†_1 χ†_2
+define A ≔ ω† χ_1 χ†_2
+define B ≔ ω† χ_2 χ†_3
+define C ≔ ω† χ_3 χ†_4
+define U ≔ 1 + ω (A + A†)
+define V ≔ 1 + ω (B + B†)
+define W ≔ 1 + ω (C + C†)
+
+claim  1 + ω + ω† = 0
+claim  A B = ω B A and B C = ω C B
+claim  U U† = 3 and V V† = 3 and W W† = 3
+claim  U V U = V U V and V W V = W V W
+claim  [U, W] = 0
+claim  [V, A C] = 0

@@ -1,0 +1,21 @@
+model  Non-invertible Kramers-Wannier symmetry on an Ising triangle
+
+given  Λ : ring of 3 sites
+given  σ : qubit on vertices(Λ)
+
+define A ≔ σᶻ_1 σᶻ_2
+define B ≔ σᶻ_2 σᶻ_3
+define C ≔ σᶻ_3 σᶻ_1
+define G ≔ σˣ_1 σˣ_2 σˣ_3
+define H ≔ −σˣ_1 − σˣ_2 − σˣ_3 − A − B − C
+define U ≔ (1 + σˣ_1 σˣ_2 + σʸ_1 σʸ_2 + σᶻ_1 σᶻ_2) / 2
+define V ≔ (1 + σˣ_2 σˣ_3 + σʸ_2 σʸ_3 + σᶻ_2 σᶻ_3) / 2
+define R ≔ V U
+define D ≔ (1 + G) (1 + σˣ_1 A + σˣ_2 B + σˣ_3 C) (A + B + C − 1) / 4
+
+claim  D σˣ_2 = A D and D A = σˣ_1 D
+claim  [D, H] = 0
+claim  D G = D and G D = D
+claim  D D = 2 (1 + G) R
+claim  D† D = 2 (1 + G)
+claim  R D† = D

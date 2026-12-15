@@ -1,0 +1,20 @@
+model  Frustration-free interacting Kitaev bond
+
+given  Λ : open chain of 2 sites
+given  c : fermion on vertices(Λ)
+given  s : real number
+
+define A ≔ c_1 + c_2
+define B ≔ c_1 − c_2
+define Q ≔ (4 A B† A† + 3 B† A B) / 10
+define N ≔ c†_1 c_1
+define M ≔ c†_2 c_2
+define T ≔ c†_1 c_2 + c†_2 c_1
+define H ≔ −T + (1 + s) (24 (c_1 c_2 + c†_2 c†_1) − 7 (N + M − 1)) / 25 + s (2 N − 1) (2 M − 1) / 2 + 1 + s / 2
+define P ≔ 1 − (Q Q† + Q† Q) / 2
+
+claim  H : Hamiltonian
+claim  H = Q Q† + (1 + s) Q† Q
+claim  P P = P
+claim  Q P = 0 and Q† P = 0
+claim  H P = 0

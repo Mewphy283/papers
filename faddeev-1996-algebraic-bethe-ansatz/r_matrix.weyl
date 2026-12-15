@@ -1,0 +1,16 @@
+model  Rational R-matrix on three spin-half spaces
+
+given  Λ : open chain of 3 sites
+given  σ : qubit on vertices(Λ)
+given  u, v : real number
+
+define P ≔ (1 + σˣ_1 σˣ_2 + σʸ_1 σʸ_2 + σᶻ_1 σᶻ_2) / 2
+define Q ≔ (1 + σˣ_1 σˣ_3 + σʸ_1 σʸ_3 + σᶻ_1 σᶻ_3) / 2
+define R ≔ (1 + σˣ_2 σˣ_3 + σʸ_2 σʸ_3 + σᶻ_2 σᶻ_3) / 2
+define A ≔ u + i P
+define B ≔ u + v + i Q
+define C ≔ v + i R
+
+claim  A B C = C B A
+claim  A† A = 1 + u u
+claim  B† B = 1 + (u + v) (u + v)

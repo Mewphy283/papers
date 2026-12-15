@@ -1,0 +1,21 @@
+model  Alternating Kitaev wire with half-strength boundary fields
+
+given  Λ : open chain of 4 sites
+given  a, b : Majorana on vertices(Λ)
+
+define A ≔ −i (2 b_1 a_2 + b_2 a_1 / 2 + 3 b_1 a_1 + b_2 a_2 / 3) / 2
+define B ≔ −i (2 b_2 a_3 + b_3 a_2 / 2 + b_2 a_2 / 3 + 3 b_3 a_3) / 2
+define C ≔ −i (2 b_3 a_4 + b_4 a_3 / 2 + 3 b_3 a_3 + b_4 a_4 / 3) / 2
+define H ≔ A + B + C
+define L ≔ 8 a_1 − 12 a_2 + 2 a_3 − 3 a_4
+define R ≔ b_1 − 6 b_2 + 4 b_3 − 24 b_4
+
+define P ≔ a_1 b_1 a_2 b_2 a_3 b_3 a_4 b_4
+
+claim  H : Hamiltonian
+claim  L : Hermitian
+claim  R : Hermitian
+claim  [P, L]₊ = 0 and [P, R]₊ = 0
+claim  [H, L] = 0 and [H, R] = 0
+claim  [L, R]₊ = 0
+claim  L L = 221 and R R = 629

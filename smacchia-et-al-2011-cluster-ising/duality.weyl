@@ -1,0 +1,17 @@
+model  Bulk cluster and Ising terms on four consecutive spins
+
+given  Λ : open chain of 4 sites
+given  σ : qubit on vertices(Λ)
+
+define X₁ ≔ σᶻ_1
+define X₂ ≔ σᶻ_1 σᶻ_2
+define X₃ ≔ σᶻ_1 σᶻ_2 σᶻ_3
+define Z₂ ≔ σˣ_2 σˣ_3
+define Z₃ ≔ σˣ_3 σˣ_4
+define Y₂ ≔ i X₂ Z₂
+define Y₃ ≔ i X₃ Z₃
+
+claim  [X₂, Z₂]₊ = 0 and [X₃, Z₃]₊ = 0
+claim  [X₂, Z₃] = 0 and [X₃, Z₂] = 0
+claim  Y₂ Y₃ = −σˣ_2 σᶻ_3 σˣ_4
+claim  X₁ Z₂ X₃ = −σʸ_2 σʸ_3

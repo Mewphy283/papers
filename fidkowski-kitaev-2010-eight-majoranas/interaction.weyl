@@ -1,0 +1,51 @@
+model  Eight Majoranas and the spinor stabilizer
+
+given  Λ : open chain of 4 sites
+given  c : fermion on vertices(Λ)
+
+define a₁ ≔ c_1 + c†_1
+define b₁ ≔ i (c†_1 − c_1)
+define a₂ ≔ c_2 + c†_2
+define b₂ ≔ i (c†_2 − c_2)
+define a₃ ≔ c_3 + c†_3
+define b₃ ≔ i (c†_3 − c_3)
+define a₄ ≔ c_4 + c†_4
+define b₄ ≔ i (c†_4 − c_4)
+
+define W₁ ≔ a₁ b₁ a₂ b₂ + a₃ b₃ a₄ b₄ + a₁ b₁ a₃ b₃ + a₁ a₂ a₃ a₄
+define W ≔ W₁ + a₂ b₂ a₄ b₄ − b₁ a₂ b₃ a₄ − a₁ b₂ a₃ b₄ + a₂ b₂ a₃ b₃ + a₁ b₁ a₄ b₄ − b₁ a₂ a₃ b₄ − a₁ b₂ b₃ a₄ + b₁ b₂ b₃ b₄ − a₁ a₂ b₃ b₄ − b₁ b₂ a₃ a₄
+define F ≔ a₁ b₁ a₂ b₂ a₃ b₃ a₄ b₄
+define P ≔ (1 + F − W) / 16
+
+define V ≔ (1 − c†_1 c_1) (1 − c†_2 c_2) (1 − c†_3 c_3) (1 − c†_4 c_4)
+define Ψ ≔ (1 − c†_1 c†_2 c†_3 c†_4) V
+
+claim  W : Hamiltonian
+claim  Ψ Ψ† = 2 P
+claim  P P = P
+claim  F P = P
+claim  a₁ b₁ a₂ b₂ P = −P and a₃ b₃ a₄ b₄ P = −P
+claim  a₁ b₁ a₃ b₃ P = −P and a₁ a₂ a₃ a₄ P = −P
+claim  W P = −14 P
+
+claim  [W, b₁ a₂ − a₁ b₂] = 0
+claim  [W, b₁ b₂ + a₁ a₂] = 0
+claim  [W, b₁ a₃ − a₁ b₃] = 0
+claim  [W, b₁ b₃ + a₁ a₃] = 0
+claim  [W, b₁ a₄ − a₁ b₄] = 0
+claim  [W, b₁ b₄ + a₁ a₄] = 0
+claim  [W, a₂ b₂ − a₁ b₁] = 0
+claim  [W, a₂ a₃ − a₁ a₄] = 0
+claim  [W, a₂ b₃ + a₁ b₄] = 0
+claim  [W, a₂ a₄ + a₁ a₃] = 0
+claim  [W, a₂ b₄ − a₁ b₃] = 0
+claim  [W, b₂ a₃ + a₁ b₄] = 0
+claim  [W, b₂ b₃ + a₁ a₄] = 0
+claim  [W, b₂ a₄ − a₁ b₃] = 0
+claim  [W, b₂ b₄ − a₁ a₃] = 0
+claim  [W, a₃ b₃ − a₁ b₁] = 0
+claim  [W, a₃ a₄ − a₁ a₂] = 0
+claim  [W, a₃ b₄ + a₁ b₂] = 0
+claim  [W, b₃ a₄ + a₁ b₂] = 0
+claim  [W, b₃ b₄ + a₁ a₂] = 0
+claim  [W, a₄ b₄ − a₁ b₁] = 0

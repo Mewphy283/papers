@@ -1,0 +1,29 @@
+model  Three Motzkin sites with neutral, left and right states encoded by 00, 10 and 01
+
+given  Λ : open chain of 6 sites
+given  σ : qubit on vertices(Λ)
+
+define O₁ ≔ (1 + σᶻ_1) (1 + σᶻ_2) / 4
+define L₁ ≔ σˣ_1 O₁
+define R₁ ≔ σˣ_2 O₁
+define O₂ ≔ (1 + σᶻ_3) (1 + σᶻ_4) / 4
+define L₂ ≔ σˣ_3 O₂
+define R₂ ≔ σˣ_4 O₂
+define O₃ ≔ (1 + σᶻ_5) (1 + σᶻ_6) / 4
+define L₃ ≔ σˣ_5 O₃
+define R₃ ≔ σˣ_6 O₃
+
+define A ≔ O₁ O₂ − L₁ R₂
+define B ≔ O₁ L₂ − L₁ O₂
+define C ≔ O₁ R₂ − R₁ O₂
+define D ≔ O₂ O₃ − L₂ R₃
+define E ≔ O₂ L₃ − L₂ O₃
+define F ≔ O₂ R₃ − R₂ O₃
+define P ≔ (A A† + B B† + C C†) / 2
+define Q ≔ (D D† + E E† + F F†) / 2
+define V ≔ R₁ R₁† + L₃ L₃†
+define M ≔ O₁ O₂ O₃ + L₁ R₂ O₃ + L₁ O₂ R₃ + O₁ L₂ R₃
+
+claim  P P = P and Q Q = Q
+claim  M† M = 4 O₁ O₂ O₃
+claim  P M = 0 and Q M = 0 and V M = 0

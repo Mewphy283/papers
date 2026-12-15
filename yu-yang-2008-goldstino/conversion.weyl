@@ -1,0 +1,19 @@
+model  Supersymmetry in a Bose–Fermi mixture
+
+given  Λ : open chain of 2 sites
+given  a : boson on vertices(Λ)
+given  c : fermion on vertices(Λ)
+given  U, t, μ, ν : real number
+
+define A ≔ a†_1 a_1 + c†_1 c_1
+define B ≔ a†_2 a_2 + c†_2 c_2
+define T ≔ a†_1 a_2 + c†_1 c_2
+define Q ≔ a†_1 c_1 + a†_2 c_2
+define H ≔ −t (T + T†) + U (A (A − 1) + B (B − 1)) / 2
+define K ≔ H − μ (a†_1 a_1 + a†_2 a_2) − ν (c†_1 c_1 + c†_2 c_2)
+
+claim  Q Q = 0
+claim  [Q, Q†]₊ = A + B
+claim  [H, Q] = 0
+claim  [K, Q] = (ν − μ) Q
+claim  [K, A + B] = 0

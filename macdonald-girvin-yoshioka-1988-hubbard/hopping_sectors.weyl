@@ -16,7 +16,9 @@ define D ≔ n↑₁ n↓₁ + n↑₂ n↓₂
 define T ≔ −t (c↑†_1 c↑_2 + c↑†_2 c↑_1 + c↓†_1 c↓_2 + c↓†_2 c↓_1)
 define A ≔ −t (n↓₁ c↑†_1 c↑_2 (1 − n↓₂) + n↓₂ c↑†_2 c↑_1 (1 − n↓₁) + n↑₁ c↓†_1 c↓_2 (1 − n↑₂) + n↑₂ c↓†_2 c↓_1 (1 − n↑₁))
 define B ≔ A†
-define C ≔ T − A − B
+define C↑ ≔ (n↓₁ n↓₂ + (1 − n↓₁) (1 − n↓₂)) (c↑†_1 c↑_2 + c↑†_2 c↑_1)
+define C↓ ≔ (n↑₁ n↑₂ + (1 − n↑₁) (1 − n↑₂)) (c↓†_1 c↓_2 + c↓†_2 c↓_1)
+define C ≔ −t (C↑ + C↓)
 
 claim  T : Hermitian
 claim  C : Hermitian

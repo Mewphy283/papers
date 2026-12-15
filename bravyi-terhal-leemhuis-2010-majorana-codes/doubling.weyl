@@ -1,0 +1,20 @@
+model  Four Majoranas and the doubled four-qubit CSS code
+
+given  Λ : open chain of 4 sites
+given  γ : Majorana on vertices(Λ)
+given  σ : qubit on vertices(Λ)
+
+define S ≔ γ_1 γ_2 γ_3 γ_4
+define A ≔ i γ_1 γ_2
+define B ≔ i γ_1 γ_3
+define P ≔ (1 + σˣ_1 σˣ_2 σˣ_3 σˣ_4) (1 + σᶻ_1 σᶻ_2 σᶻ_3 σᶻ_4) / 4
+define X₁ ≔ σˣ_1 σˣ_2
+define Z₁ ≔ σᶻ_1 σᶻ_3
+define X₂ ≔ σˣ_1 σˣ_3
+define Z₂ ≔ σᶻ_1 σᶻ_2
+
+claim  S S = 1 and [S, A] = 0 and [S, B] = 0 and [A, B]₊ = 0
+claim  P P = P
+claim  [P, X₁] = 0 and [P, Z₁] = 0 and [P, X₂] = 0 and [P, Z₂] = 0
+claim  [X₁, Z₁]₊ = 0 and [X₂, Z₂]₊ = 0
+claim  [X₁, Z₂] = 0 and [X₂, Z₁] = 0

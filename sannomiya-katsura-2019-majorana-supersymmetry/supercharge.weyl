@@ -1,0 +1,25 @@
+model  Interacting Majorana ring with a real supercharge
+
+given  Λ : ring of 4 sites
+given  c : fermion on vertices(Λ)
+given  g : real number
+
+define a₁ ≔ c_1 + c†_1
+define b₁ ≔ i (c†_1 − c_1)
+define a₂ ≔ c_2 + c†_2
+define b₂ ≔ i (c†_2 − c_2)
+define a₃ ≔ c_3 + c†_3
+define b₃ ≔ i (c†_3 − c_3)
+define a₄ ≔ c_4 + c†_4
+define b₄ ≔ i (c†_4 − c_4)
+
+define Q ≔ g (a₁ + b₁ + a₂ + b₂ + a₃ + b₃ + a₄ + b₄) + i (b₄ a₁ b₁ + a₁ b₁ a₂ + b₁ a₂ b₂ + a₂ b₂ a₃ + b₂ a₃ b₃ + a₃ b₃ a₄ + b₃ a₄ b₄ + a₄ b₄ a₁)
+define A ≔ a₁ b₁ + b₁ a₂ + a₂ b₂ + b₂ a₃ + a₃ b₃ + b₃ a₄ + a₄ b₄ + b₄ a₁
+define B ≔ b₄ b₁ + a₁ a₂ + b₁ b₂ + a₂ a₃ + b₂ b₃ + a₃ a₄ + b₃ b₄ + a₄ a₁
+define C ≔ b₄ a₁ a₂ b₂ + a₁ b₁ b₂ a₃ + b₁ a₂ a₃ b₃ + a₂ b₂ b₃ a₄ + b₂ a₃ a₄ b₄ + a₃ b₃ b₄ a₁ + b₃ a₄ a₁ b₁ + a₄ b₄ b₁ a₂
+define H ≔ 8 g g + 2 g i (2 A − B) + 8 − 2 C
+
+claim  Q : Hermitian
+claim  H : Hamiltonian
+claim  Q Q = H
+claim  [H, Q] = 0

@@ -38,39 +38,23 @@ Under this mapping:
 
 | Paper Section / Equation | Physical Statement in Fendley (2016) | Weyl Declarations & `claim` Statements |
 |---|---|---|
-| *"The XYZ chain"*, Eq. (1) | Majorana CAR & JW mapping; $H = V + T$ Hermiticity and $[H, D_x] = 0$ with $D_x^2 = I$ | `a₁..a₅`, `b₁..b₅`, `P`, `V`, `T`, `H`; `claim a₁ a₁ = 1`, `[a₁, b₁]₊ = 0`, `−i a₁ b₁ = 1 − 2 c†_1 c_1`, `P : Hermitian`, `P P = 1`, `V : Hermitian`, `T : Hermitian`, `H : Hermitian`, `[H, P] = 0` |
-| *"Strong zero mode for $J_x = 0$"*, Eq. (4) | Free-fermion SZM $\Psi|_{J_x=0} = \sum_s (-Y)^s a_{2s+1}$ commutes with $H_{\text{free}}$ on odd $L=5$ and squares to $(1+Y^2+Y^4)I$ | `H_free`, `Psi_free = Jz² a₁ − Jz Jy a₃ + Jy² a₅`; `claim Psi_free† = Psi_free`, `[P, Psi_free]₊ = 0`, `[H_free, Psi_free] = 0`, `Psi_free Psi_free = (Jz⁴ + Jz² Jy² + Jy⁴) * 1` |
+| *"The XYZ chain"*, Eq. (1) | Majorana CAR & JW mapping; $H = V + T$ Hermiticity and $[H, D_x] = 0$ with $D_x^2 = I$ | `a₁..a₅`, `b₁..b₅`, `P`, `V`, `T`, `H`; `claim a₁ a₁ = 1`, `[a₁, b₁]₊ = 0`, `−i a₁ b₁ = 1 − 2 c† c`, `P† = P`, `P P = 1`, `V† = V`, `T† = T`, `H† = H`, `[H, P] = 0` |
+| *"Strong zero mode for $J_x = 0$"*, Eq. (4) | Free-fermion SZM $\Psi\vert_{J_x=0} = \sum_s (-Y)^s a_{2s+1}$ commutes with $H_{\text{free}}$ on odd $L=5$ and squares to $(1+Y^2+Y^4)I$ | `H_free`, `Psi_free = Jz² a₁ − Jz Jy a₃ + Jy² a₅`; `claim Psi_free† = Psi_free`, `[P, Psi_free]₊ = 0`, `[H_free, Psi_free] = 0`, `Psi_free Psi_free = (Jz⁴ + Jz² Jy² + Jy⁴) * 1` |
 | *"Strong zero mode by iteration"*, Eqs. (5)–(8) | Order-by-order cancellation $[V, \Phi_0] = 0$, $[T, \Phi_0] + [V, \Phi_1] = 0$, $[T, \Phi_1] + [V, \widetilde{\Phi}_2] = 0$, $[V, \sigma^z_2] = 0$, and $[H, \Phi] = [T, \Phi_2]$ | `Phi0`, `Phi1`, `Phi2_tilde`, `sz2_op`, `Phi2_mod`, `Phi2`, `Phi`; `claim [V, Phi0] = 0`, `[T, Phi0] + [V, Phi1] = 0`, `[T, Phi1] + [V, Phi2_tilde] = 0`, `[V, sz2_op] = 0`, `[T, Phi1] + [V, Phi2] = 0`, `[H, Phi] = [T, Phi2]`, `Phi† = Phi`, `[P, Phi]₊ = 0` |
 | *"Strong zero mode by iteration"* & Eq. (3) | Adding $+XY\sigma^z_2$ (`Phi2_mod`) cancels the $O(J_z^2 J_x J_y)$ off-diagonal term $2i J_x J_y J_z^2 b_1 a_2$ in $\Phi^2$, matching $(1+X^2+Y^2)I$ | `claim Phi0 Phi0 = Jz⁴ * 1`, `[Phi0, Phi1]₊ = 0`, `claim Phi1 Phi1 + [Phi0, Phi2_tilde]₊ = Jz² (Jx² + Jy²) * 1 + 2 i Jx Jy Jz² b₁ a₂`, `claim Phi1 Phi1 + [Phi0, Phi2]₊ = Jz² (Jx² + Jy²) * 1` |
 | *"$\Psi$ as a symmetry operator"*, Eq. (2) | Truncated Eq. (2) for $b \le L+1$ ($L=4$, 29 Majorana words) commutes **exactly** with $\widetilde{H} = H_{\text{1..4}} + J_z \sigma^z_4 \sigma^z_5$ | `T_13`, `H_fixed`, `Psi_L4` (`Psi_b1 + ... + Psi_b5_b`); `claim Psi_L4† = Psi_L4`, `[P, Psi_L4]₊ = 0`, `[H_fixed, Psi_L4] = 0` |
 
 ---
 
-## Scope & Modeling Notes
+## Finite-chain conventions
 
-1. **Finite chain length ($N = 5$):** All operators and identities are instantiated explicitly on a $5$-site open chain (`given Λ : open chain of 5 sites`) without symbolic site-sum combinators (`Σ_i`), ensuring every `claim` is decided by Weyl's exact CAR normal-form engine (`weyl-hir/src/elaborate/fermi.rs`).
-2. **Complex-fermion CAR encoding:** The $10$ Majorana modes $(a_1, b_1, \dots, a_5, b_5)$ are represented via $5$ complex fermion modes `c_1..c_5` (`a_j = c_j + c†_j`, `b_j = -i(c_j - c†_j)`), keeping the parity operator $P = \prod_{j=1}^5 (1 - 2 c_j^\dagger c_j)$ at $2^5 = 32$ CAR terms instead of $4^5 = 1024$.
-3. **Cleared denominators:** Because Weyl's normal-form kernel supports division only by nonzero rational constants (not symbolic couplings `/ Jz`), all SZM expressions are cleared of $J_z$ denominators: $\Phi_k = J_z^2 \Psi^{(k)}$, $\Psi_{\text{free}} = J_z^2 \Psi|_{J_x=0}$, and $\Psi_{L=4} = J_z^8 \Psi_{b \le 5}$.
-4. **Free-boundary truncation vs. fixed-boundary exactness:** On the free-boundary $5$-site chain, `Psi_free` commutes exactly with `H_free` because $L=5$ is odd, while the interacting perturbative truncation `Phi` leaves the $O(\ge 3)$ commutator `[T, Phi2]`. For the exact interacting finite-size check, `H_fixed` ($L=4$ bulk + fixed $-i J_z b_4 a_5$ boundary) commutes identically with `Psi_L4`.
+The five qubits carry the Pauli strings above. The model checks the three exchange terms separately against Eq. (1) and identifies parity with the product of the five spin flips. The local operator `c` reconstructs the first complex fermion.
 
----
+Multiplication by $J_z^2$ clears denominators in `Phi` and `Psi_free`. The second-order truncation on the open chain leaves the cubic commutator `[T, Phi2]` in the interacting case. For `Psi_L4`, the model keeps terms through $b=5$ in Eq. (2) and multiplies by $J_z^8$. The fifth spin couples only through the final $J_z$ bond. Parity exchanges the two orientations of this spin.
 
 ## Verification
 
-Run using the active compiler binary `/home/yizhou/weyl-lang/weyl/target/debug/weylc`:
-
-```bash
-/home/yizhou/weyl-lang/weyl/target/debug/weylc fmt --check /home/yizhou/weyl-lang/papers/fendley-2016-strong-zero-modes/strong_zero_modes.weyl
-/home/yizhou/weyl-lang/weyl/target/debug/weylc check /home/yizhou/weyl-lang/papers/fendley-2016-strong-zero-modes/strong_zero_modes.weyl
-/home/yizhou/weyl-lang/weyl/target/debug/weylc run /home/yizhou/weyl-lang/papers/fendley-2016-strong-zero-modes/strong_zero_modes.weyl
+```sh
+weylc check strong_zero_modes.weyl
+weylc run strong_zero_modes.weyl
 ```
-
-Observed output (all exit code `0`):
-
-- `weylc fmt --check`: `ok: .../strong_zero_modes.weyl is canonically formatted`
-- `weylc check`: `ok: .../strong_zero_modes.weyl passed all static checks` (all 32 `claim` statements verified in CAR normal form; verified via 32/32 negative mutation tests that corrupting any claim triggers `E0340`/`E0301`)
-- `weylc run`:
-  ```text
-  model: Fendley (2016): strong zero modes in the XYZ / interacting Majorana chain
-  sir: 4 term template(s), 1 derive node(s)
-  ```

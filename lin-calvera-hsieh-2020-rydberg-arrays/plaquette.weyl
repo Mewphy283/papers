@@ -1,0 +1,17 @@
+model  Square PXP plaquette with cyclic vertices and diagonal dimers
+
+given  Λ : ring of 4 sites
+given  σ : qubit on vertices(Λ)
+
+define P₁ ≔ (1 + σᶻ_1) / 2
+define P₂ ≔ (1 + σᶻ_2) / 2
+define P₃ ≔ (1 + σᶻ_3) / 2
+define P₄ ≔ (1 + σᶻ_4) / 2
+define A ≔ (σˣ_1 + σˣ_3) P₂ P₄
+define B ≔ (σˣ_2 + σˣ_4) P₁ P₃
+define D ≔ (1 − (σˣ_1 σˣ_3 + σʸ_1 σʸ_3 + σᶻ_1 σᶻ_3)) P₂ P₄ / 4
+define E ≔ (1 − (σˣ_2 σˣ_4 + σʸ_2 σʸ_4 + σᶻ_2 σᶻ_4)) P₁ P₃ / 4
+
+claim  D D = D and E E = E and D E = 0
+claim  A D = 0 and B D = 0
+claim  A E = 0 and B E = 0

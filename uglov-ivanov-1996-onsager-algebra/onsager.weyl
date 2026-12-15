@@ -1,0 +1,16 @@
+model  Dolan–Grady pair on a five-site ring
+
+given  Λ : ring of 5 sites
+given  σ : qubit on vertices(Λ)
+given  h : real number
+
+define A ≔ σˣ_1 + σˣ_2 + σˣ_3 + σˣ_4 + σˣ_5
+define B ≔ σᶻ_1 σᶻ_2 + σᶻ_2 σᶻ_3 + σᶻ_3 σᶻ_4 + σᶻ_4 σᶻ_5 + σᶻ_5 σᶻ_1
+define C ≔ A B − B A
+define H ≔ A + h B
+define Q ≔ A C − C A − h (B C − C B) − 16 (B + h A)
+
+claim  [A, A C − C A] = 16 C
+claim  [B, B C − C B] = 16 C
+claim  Q : Hermitian
+claim  [H, Q] = 0

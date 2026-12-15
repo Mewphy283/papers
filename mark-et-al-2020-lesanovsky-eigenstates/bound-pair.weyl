@@ -1,0 +1,28 @@
+model  Eight-site periodic Lesanovsky bound pair with energy scaled by z
+
+given  Λ : ring of 8 sites
+given  σ : qubit on vertices(Λ)
+given  z : real number
+
+define P₁ ≔ (1 + σᶻ_1) / 2
+define P₂ ≔ (1 + σᶻ_2) / 2
+define P₃ ≔ (1 + σᶻ_3) / 2
+define P₄ ≔ (1 + σᶻ_4) / 2
+define P₅ ≔ (1 + σᶻ_5) / 2
+define P₆ ≔ (1 + σᶻ_6) / 2
+define P₇ ≔ (1 + σᶻ_7) / 2
+define P₈ ≔ (1 + σᶻ_8) / 2
+define A₁ ≔ P₈ (z σˣ_1 + 1 − P₁ + z z P₁) P₂
+define A₂ ≔ P₁ (z σˣ_2 + 1 − P₂ + z z P₂) P₃
+define A₃ ≔ P₂ (z σˣ_3 + 1 − P₃ + z z P₃) P₄
+define A₄ ≔ P₃ (z σˣ_4 + 1 − P₄ + z z P₄) P₅
+define A₅ ≔ P₄ (z σˣ_5 + 1 − P₅ + z z P₅) P₆
+define A₆ ≔ P₅ (z σˣ_6 + 1 − P₆ + z z P₆) P₇
+define A₇ ≔ P₆ (z σˣ_7 + 1 − P₇ + z z P₇) P₈
+define A₈ ≔ P₇ (z σˣ_8 + 1 − P₈ + z z P₈) P₁
+define H ≔ A₁ + A₂ + A₃ + A₄ + A₅ + A₆ + A₇ + A₈
+define V ≔ P₁ P₂ P₃ P₄ P₅ P₆ P₇ P₈
+define Ψ ≔ (− σˣ_1 σˣ_4 + σˣ_2 σˣ_5 − σˣ_3 σˣ_6 + σˣ_4 σˣ_7 − σˣ_5 σˣ_8 + σˣ_6 σˣ_1 − σˣ_7 σˣ_2 + σˣ_8 σˣ_3) V
+
+claim  H : Hermitian
+claim  H Ψ = (2 + 2 z z) Ψ

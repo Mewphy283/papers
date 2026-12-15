@@ -1,0 +1,24 @@
+model  Fredkin moves and the four-spin Dyck ground state
+
+given  Λ : open chain of 4 sites
+given  σ : qubit on vertices(Λ)
+
+define U₁ ≔ (1 + σᶻ_1) / 2
+define U₂ ≔ (1 + σᶻ_2) / 2
+define U₃ ≔ (1 + σᶻ_3) / 2
+define U₄ ≔ (1 + σᶻ_4) / 2
+define S₁ ≔ (1 − (σˣ_1 σˣ_2 + σʸ_1 σʸ_2 + σᶻ_1 σᶻ_2)) / 4
+define S₂ ≔ (1 − (σˣ_2 σˣ_3 + σʸ_2 σʸ_3 + σᶻ_2 σᶻ_3)) / 4
+define S₃ ≔ (1 − (σˣ_3 σˣ_4 + σʸ_3 σʸ_4 + σᶻ_3 σᶻ_4)) / 4
+define B ≔ 1 − U₁ + U₄
+define A ≔ U₁ S₂ + S₁ (1 − U₃)
+define C ≔ U₂ S₃ + S₂ (1 − U₄)
+define H ≔ B + A + C
+define D ≔ U₁ U₂ (1 − U₃) (1 − U₄)
+define Ψ ≔ (1 + σˣ_2 σˣ_3) D
+
+claim  H : Hermitian
+claim  A A = A and C C = C
+claim  Ψ† Ψ = 2 D
+claim  B Ψ = 0 and A Ψ = 0 and C Ψ = 0
+claim  H Ψ = 0

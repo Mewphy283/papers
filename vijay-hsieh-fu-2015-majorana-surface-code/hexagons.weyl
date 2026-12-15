@@ -1,0 +1,30 @@
+model  Majorana hexagons at a honeycomb vertex
+
+given  Λ : open chain of 7 sites
+given  c : fermion on vertices(Λ)
+
+define m₁ ≔ c_1 + c†_1
+define m₂ ≔ i (c†_1 − c_1)
+define m₃ ≔ c_2 + c†_2
+define m₄ ≔ i (c†_2 − c_2)
+define m₅ ≔ c_3 + c†_3
+define m₆ ≔ i (c†_3 − c_3)
+define m₇ ≔ c_4 + c†_4
+define m₈ ≔ i (c†_4 − c_4)
+define m₉ ≔ c_5 + c†_5
+define m₁₀ ≔ i (c†_5 − c_5)
+define m₁₁ ≔ c_6 + c†_6
+define m₁₂ ≔ i (c†_6 − c_6)
+define m₁₃ ≔ c_7 + c†_7
+
+define A ≔ i m₁ m₂ m₅ m₆ m₇ m₃
+define B ≔ i m₁ m₃ m₈ m₉ m₁₀ m₄
+define C ≔ i m₁ m₄ m₁₁ m₁₂ m₁₃ m₂
+define H ≔ −A − B − C
+define T ≔ i m₁ m₂
+
+claim  H : Hamiltonian
+claim  A A = 1 and B B = 1 and C C = 1
+claim  [A, B] = 0 and [A, C] = 0 and [B, C] = 0
+claim  [H, m₁]₊ = 0
+claim  T H T = H + 2 B

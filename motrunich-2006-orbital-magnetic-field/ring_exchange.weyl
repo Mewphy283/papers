@@ -1,0 +1,23 @@
+model  Oriented spin exchange and the scalar chirality
+
+given  Λ : open chain of 4 sites
+given  σ : qubit on vertices(Λ)
+
+define A ≔ (1 + σˣ_1 σˣ_2 + σʸ_1 σʸ_2 + σᶻ_1 σᶻ_2) / 2
+define B ≔ (1 + σˣ_2 σˣ_3 + σʸ_2 σʸ_3 + σᶻ_2 σᶻ_3) / 2
+define C ≔ (1 + σˣ_3 σˣ_4 + σʸ_3 σʸ_4 + σᶻ_3 σᶻ_4) / 2
+define D ≔ (1 + σˣ_4 σˣ_1 + σʸ_4 σʸ_1 + σᶻ_4 σᶻ_1) / 2
+define E ≔ (1 + σˣ_3 σˣ_1 + σʸ_3 σʸ_1 + σᶻ_3 σᶻ_1) / 2
+define P ≔ A B
+define Q ≔ B C
+define R ≔ C D
+define T ≔ D A
+define U ≔ A B C
+define K ≔ (σˣ_1 (σʸ_2 σᶻ_3 − σᶻ_2 σʸ_3) + σʸ_1 (σᶻ_2 σˣ_3 − σˣ_2 σᶻ_3) + σᶻ_1 (σˣ_2 σʸ_3 − σʸ_2 σˣ_3)) / 8
+
+claim  P σᶻ_1 P† = σᶻ_2
+claim  P + P† = A + B + E − 1
+claim  2 (U − U†) = P + Q + R + T − P† − Q† − R† − T†
+claim  i (P − P†) = 4 K
+claim  i (P† − P) = −4 K
+claim  K : Hermitian

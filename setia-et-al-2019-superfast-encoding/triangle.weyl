@@ -1,0 +1,21 @@
+model  Superfast encoding with qubits ordered by edges 12, 23, 31
+
+given  Λ : ring of 3 sites
+given  σ : qubit on vertices(Λ)
+
+define B₁ ≔ σᶻ_1 σᶻ_3
+define B₂ ≔ σᶻ_1 σᶻ_2
+define B₃ ≔ σᶻ_2 σᶻ_3
+define A ≔ σˣ_1
+define C ≔ σᶻ_1 σˣ_2
+define D ≔ σᶻ_1 σᶻ_2 σˣ_3
+define L ≔ −i A C D
+define P ≔ (1 + L) / 2
+
+claim  B₁ B₂ B₃ = 1
+claim  [A, B₁]₊ = 0 and [A, B₂]₊ = 0 and [A, B₃] = 0
+claim  [A, C]₊ = 0 and [C, D]₊ = 0 and [D, A]₊ = 0
+claim  L : Hermitian
+claim  L L = 1 and P P = P and L P = P
+claim  [P, A] = 0 and [P, C] = 0 and [P, D] = 0
+claim  [P, B₁] = 0 and [P, B₂] = 0 and [P, B₃] = 0

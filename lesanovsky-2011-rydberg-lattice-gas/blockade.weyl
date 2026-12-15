@@ -1,0 +1,22 @@
+model  Rydberg gas with the local terms scaled by ξ on four periodic sites
+
+given  Λ : ring of 4 sites
+given  σ : qubit on vertices(Λ)
+given  ξ : real number
+
+define P₁ ≔ (1 − σᶻ_1) / 2
+define P₂ ≔ (1 − σᶻ_2) / 2
+define P₃ ≔ (1 − σᶻ_3) / 2
+define P₄ ≔ (1 − σᶻ_4) / 2
+define A₁ ≔ P₄ (ξ σˣ_1 + 1 − P₁ + ξ ξ P₁) P₂
+define A₂ ≔ P₁ (ξ σˣ_2 + 1 − P₂ + ξ ξ P₂) P₃
+define A₃ ≔ P₂ (ξ σˣ_3 + 1 − P₃ + ξ ξ P₃) P₄
+define A₄ ≔ P₃ (ξ σˣ_4 + 1 − P₄ + ξ ξ P₄) P₁
+define H ≔ A₁ + A₂ + A₃ + A₄
+define V ≔ P₁ P₂ P₃ P₄
+define Ψ ≔ (1 − ξ (σˣ_1 + σˣ_2 + σˣ_3 + σˣ_4) + ξ ξ (σˣ_1 σˣ_3 + σˣ_2 σˣ_4)) V
+
+claim  H : Hermitian
+claim  A₁ A₁ = (1 + ξ ξ) A₁
+claim  A₁ Ψ = 0 and A₂ Ψ = 0 and A₃ Ψ = 0 and A₄ Ψ = 0
+claim  Ψ† Ψ = (1 + 4 ξ ξ + 2 ξ ξ ξ ξ) V

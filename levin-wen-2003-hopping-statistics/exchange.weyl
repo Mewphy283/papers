@@ -1,0 +1,17 @@
+model  Hopping statistics on three links meeting at site one
+
+given  Λ : open chain of 4 sites
+given  a : boson on vertices(Λ)
+given  c : fermion on vertices(Λ)
+
+define A ≔ c†_1 c_2
+define B ≔ c†_3 c_1
+define C ≔ c†_1 c_4
+define D ≔ a†_1 a_2
+define E ≔ a†_3 a_1
+define F ≔ a†_1 a_4
+
+claim  A B C = −C B A
+claim  D E F = F E D
+claim  A B C = c†_1 c_2 c†_3 c_4
+claim  D E F = (a†_1 a_2 a†_3 a_4) (1 + a†_1 a_1)

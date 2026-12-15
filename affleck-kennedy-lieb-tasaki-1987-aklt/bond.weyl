@@ -1,0 +1,18 @@
+model  AKLT chain bond projector onto total spin two
+
+given  Λ : open chain of 2 sites
+given  S : spin-1 on vertices(Λ)
+
+define B ≔ Sˣ_1 Sˣ_2 + Sʸ_1 Sʸ_2 + Sᶻ_1 Sᶻ_2
+define P ≔ B / 2 + B B / 6 + 1 / 3
+define Jx ≔ Sˣ_1 + Sˣ_2
+define Jy ≔ Sʸ_1 + Sʸ_2
+define Jz ≔ Sᶻ_1 + Sᶻ_2
+define Jsq ≔ Jx Jx + Jy Jy + Jz Jz
+
+claim  P = (B + 2) (B + 1) / 6
+claim  P : Hermitian
+claim  P P = P
+claim  Jsq P = 6 P
+claim  Jsq (Jsq − 2) (1 − P) = 0
+claim  [P, Jx] = 0 and [P, Jy] = 0 and [P, Jz] = 0

@@ -1,0 +1,18 @@
+model  Subsystem symmetry of a row-major square of nine qubits
+
+given  Λ : open chain of 9 sites
+given  σ : qubit on vertices(Λ)
+given  λ : real number
+
+define A ≔ σˣ_1 σˣ_4 + σˣ_2 σˣ_5 + σˣ_3 σˣ_6 + σˣ_4 σˣ_7 + σˣ_5 σˣ_8 + σˣ_6 σˣ_9
+define B ≔ σᶻ_1 σᶻ_2 + σᶻ_2 σᶻ_3 + σᶻ_4 σᶻ_5 + σᶻ_5 σᶻ_6 + σᶻ_7 σᶻ_8 + σᶻ_8 σᶻ_9
+define H ≔ −λ (A + B)
+define L ≔ σˣ_1 σˣ_2 σˣ_3
+define M ≔ σᶻ_1 σᶻ_4 σᶻ_7
+define S ≔ L σˣ_4 σˣ_5 σˣ_6
+define T ≔ M σᶻ_2 σᶻ_5 σᶻ_8
+
+claim  [L, M]₊ = 0
+claim  [H, L] = 0 and [H, M] = 0
+claim  [S, B] = 0 and [T, A] = 0
+claim  [S, M] = 0 and [T, L] = 0 and [S, T] = 0

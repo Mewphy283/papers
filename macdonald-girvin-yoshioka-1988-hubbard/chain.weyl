@@ -19,4 +19,14 @@ claim  H : Hermitian
 claim  H : invariant under 𝒮
 
 expand H_eff ≔ SW of H around H₀ to O(t⁵)
+
+define J2 ≔ spin_exchange(H_eff, 1, 2, 2)
+define J4 ≔ spin_exchange(H_eff, 1, 2, 4)
+define Jnext ≔ spin_exchange(H_eff, 1, 3, 4)
+
+claim  J2 = 4
+claim  J4 = −16
+claim  Jnext = 4
+
 compare H_eff with exact spectrum
+compare H_eff with exact diagonalization at t = 1/20

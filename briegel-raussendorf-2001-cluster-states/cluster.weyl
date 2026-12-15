@@ -1,0 +1,16 @@
+model  Cluster-state entangler with the left qubit controlling on zero
+
+given  Λ : open chain of 4 sites
+given  σ : qubit on vertices(Λ)
+
+define A ≔ 1 − (1 + σᶻ_1) (1 − σᶻ_2) / 2
+define B ≔ 1 − (1 + σᶻ_2) (1 − σᶻ_3) / 2
+define C ≔ 1 − (1 + σᶻ_3) (1 − σᶻ_4) / 2
+define U ≔ A B C
+define H ≔ −σˣ_1 σᶻ_2 + σᶻ_1 σˣ_2 σᶻ_3 + σᶻ_2 σˣ_3 σᶻ_4 + σᶻ_3 σˣ_4
+
+claim  U† U = 1
+claim  U σˣ_1 U† = σˣ_1 σᶻ_2
+claim  U σˣ_4 U† = −σᶻ_3 σˣ_4
+claim  U H U† = −σˣ_1 − σˣ_2 − σˣ_3 − σˣ_4
+claim  U σˣ_1 σˣ_3 U† = −σˣ_1 σˣ_3 σᶻ_4

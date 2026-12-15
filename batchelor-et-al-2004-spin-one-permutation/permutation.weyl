@@ -1,0 +1,15 @@
+model  Spin-one realization of SU(3) permutation exchange
+
+given  Λ : open chain of 3 sites
+given  S : spin-1 on vertices(Λ)
+
+define A ≔ Sˣ_1 Sˣ_2 + Sʸ_1 Sʸ_2 + Sᶻ_1 Sᶻ_2
+define B ≔ Sˣ_2 Sˣ_3 + Sʸ_2 Sʸ_3 + Sᶻ_2 Sᶻ_3
+define P ≔ A + A A − 1
+define Q ≔ B + B B − 1
+
+claim  P : Hermitian
+claim  P P = 1
+claim  P Sᶻ_1 P = Sᶻ_2
+claim  P S⁺_1 S⁺_1 P = S⁺_2 S⁺_2
+claim  P Q P = Q P Q

@@ -1,0 +1,18 @@
+model  Conserved energy current on the XXZ ring
+
+given  Λ : ring of 5 sites
+given  σ : qubit on vertices(Λ)
+given  Δ : real number
+
+define A ≔ (σˣ_1 σˣ_2 + σʸ_1 σʸ_2 + Δ σᶻ_1 σᶻ_2) / 4
+define B ≔ (σˣ_2 σˣ_3 + σʸ_2 σʸ_3 + Δ σᶻ_2 σᶻ_3) / 4
+define C ≔ (σˣ_3 σˣ_4 + σʸ_3 σʸ_4 + Δ σᶻ_3 σᶻ_4) / 4
+define D ≔ (σˣ_4 σˣ_5 + σʸ_4 σʸ_5 + Δ σᶻ_4 σᶻ_5) / 4
+define E ≔ (σˣ_5 σˣ_1 + σʸ_5 σʸ_1 + Δ σᶻ_5 σᶻ_1) / 4
+define H ≔ A + B + C + D + E
+define T ≔ A B + B C + C D + D E + E A
+define J ≔ i (T − T†)
+
+claim  J : Hermitian
+claim  [H, B] = A B − B A − B C + C B
+claim  [H, J] = 0

@@ -5,11 +5,12 @@ given  Λ : open chain of 4 sites
 given  γ, η : Majorana on vertices(Λ)
 given  u : real number
 -- u = μ/2 = 1/2 at the onsite fixed point.
-define H_onsite ≔ − u Σ_i i γ_i η_i
-define H_shift ≔ − Σ_i i γ_i η_{i+1}
+define H_onsite ≔ −i u (γ_1 η_1 + γ_2 η_2 + γ_3 η_3 + γ_4 η_4)
+define H_shift ≔ −i (γ_1 η_2 + γ_2 η_3 + γ_3 η_4)
 claim  H_onsite : Hermitian
 claim  H_shift : Hermitian
 claim  [γ_i, η_i]₊ = 0
 claim  [γ_i, γ_i]₊ = 2
 claim  [η_i, η_i]₊ = 2
 claim  [i γ_i η_i, i γ_j η_j] = 0
+claim  [H_shift, η_1] = 0 and [H_shift, γ_4] = 0

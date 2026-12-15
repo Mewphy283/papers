@@ -1,0 +1,17 @@
+model  XX spin helix with pitch π over two and arbitrary real initial amplitude
+
+given  Λ : ring of 4 sites
+given  σ : qubit on vertices(Λ)
+given  t : real number
+
+define h₁ ≔ σˣ_1 σˣ_2 + σʸ_1 σʸ_2
+define h₂ ≔ σˣ_2 σˣ_3 + σʸ_2 σʸ_3
+define h₃ ≔ σˣ_3 σˣ_4 + σʸ_3 σʸ_4
+define h₄ ≔ σˣ_4 σˣ_1 + σʸ_4 σʸ_1
+define H ≔ h₁ + h₂ + h₃ + h₄
+define V ≔ (1 + σᶻ_1) (1 + σᶻ_2) (1 + σᶻ_3) (1 + σᶻ_4) / 16
+define Ψ ≔ (1 + t σˣ_1) (1 + i t σˣ_2) (1 − t σˣ_3) (1 − i t σˣ_4) V
+
+claim  h₁ Ψ = i (σᶻ_2 − σᶻ_1) Ψ
+claim  (h₁ + h₂ + h₃) Ψ = i (σᶻ_4 − σᶻ_1) Ψ
+claim  H Ψ = 0

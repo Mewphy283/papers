@@ -1,0 +1,19 @@
+model  Cubic code with inverted and exchanged qubit species
+
+given  Λ : open chain of 16 sites
+given  σ : qubit on vertices(Λ)
+
+define A ≔ σˣ_1 σˣ_4 σˣ_6 σˣ_7 σˣ_9 σˣ_10 σˣ_11 σˣ_13
+define B₀ ≔ σᶻ_4 σᶻ_6 σᶻ_7 σᶻ_8 σᶻ_10 σᶻ_11 σᶻ_13 σᶻ_16
+define B₁ ≔ σᶻ_3 σᶻ_5 σᶻ_7 σᶻ_8 σᶻ_9 σᶻ_12 σᶻ_14 σᶻ_15
+define B₂ ≔ σᶻ_2 σᶻ_5 σᶻ_6 σᶻ_8 σᶻ_9 σᶻ_12 σᶻ_14 σᶻ_15
+define B₃ ≔ σᶻ_1 σᶻ_5 σᶻ_6 σᶻ_7 σᶻ_10 σᶻ_11 σᶻ_13 σᶻ_16
+define B₄ ≔ σᶻ_2 σᶻ_3 σᶻ_4 σᶻ_8 σᶻ_9 σᶻ_12 σᶻ_14 σᶻ_15
+define B₅ ≔ σᶻ_1 σᶻ_3 σᶻ_4 σᶻ_7 σᶻ_10 σᶻ_11 σᶻ_13 σᶻ_16
+define B₆ ≔ σᶻ_1 σᶻ_2 σᶻ_4 σᶻ_6 σᶻ_10 σᶻ_11 σᶻ_13 σᶻ_16
+define B₇ ≔ σᶻ_1 σᶻ_2 σᶻ_3 σᶻ_5 σᶻ_9 σᶻ_12 σᶻ_14 σᶻ_15
+define S ≔ σˣ_16
+
+claim  [A, B₀ + B₁ + B₂ + B₃ + B₄ + B₅ + B₆ + B₇] = 0
+claim  B₀ B₁ B₂ B₃ B₄ B₅ B₆ B₇ = 1
+claim  S (B₀ + B₁ + B₂ + B₃ + B₄ + B₅ + B₆ + B₇) S = −B₀ + B₁ + B₂ − B₃ + B₄ − B₅ − B₆ + B₇

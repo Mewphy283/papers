@@ -1,0 +1,19 @@
+model  Disordered Hubbard bond with spin-orbit hopping and a common pair energy
+
+given  Λ : open chain of 2 sites
+given  c↑, c↓ : fermion on vertices(Λ)
+given  t, v, U, V, E : real number
+
+define A ≔ c↑†_1 c↑_1
+define B ≔ c↓†_1 c↓_1
+define C ≔ c↑†_2 c↑_2
+define D ≔ c↓†_2 c↓_2
+define T ≔ −t (c↑†_1 c↑_2 + c↓†_1 c↓_2) − v (c↑†_1 c↓_2 − c↓†_1 c↑_2)
+define H ≔ T + T† + U A B + V C D − (U − E) (A + B) / 2 − (V − E) (C + D) / 2
+define R ≔ c↑†_1 c↓†_1 − c↑†_2 c↓†_2
+
+claim  H : Hamiltonian
+claim  [T + T†, R] = 0
+claim  [H, R] = E R
+claim  [H, R R] = 2 E R R
+claim  [H, R R†] = 0

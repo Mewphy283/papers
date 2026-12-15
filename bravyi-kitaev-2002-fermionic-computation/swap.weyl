@@ -1,0 +1,16 @@
+model  Fermion exchange and occupation-bit exchange
+
+given  Λ : open chain of 2 sites
+given  c : fermion on vertices(Λ)
+
+define A ≔ c†_1 c_1
+define B ≔ c†_2 c_2
+define F ≔ 1 − A − B + c†_1 c_2 + c†_2 c_1
+define Q ≔ F + 2 A B
+define D ≔ 1 − 2 A B
+
+claim  F F = 1 and Q Q = 1
+claim  F c_1 F = c_2 and F c_2 F = c_1
+claim  Q A Q = B and Q B Q = A
+claim  F A B = −A B and Q A B = A B
+claim  F = Q D

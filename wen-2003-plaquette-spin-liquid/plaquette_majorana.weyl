@@ -2,55 +2,60 @@
 -- Eqs. (3), (7)–(12), (14) on a single plaquette ordered southwest, southeast, northeast, northwest.
 model  Wen plaquette 4-Majorana representation
 
-given  Λ : open chain of 4 sites
-given  c, d : fermion on vertices(Λ)
+given  Λ : open chain of 8 sites
+given  σ : qubit on vertices(Λ)
 
--- Eq. (11): c_k = (λ₁ + i λ₃)/2, d_k = (λ₂ + i λ₄)/2
-define λ1_1 ≔ c_1 + c†_1
-define λ1_2 ≔ c_2 + c†_2
-define λ1_3 ≔ c_3 + c†_3
-define λ1_4 ≔ c_4 + c†_4
+define α₁ ≔ σˣ_1
+define β₁ ≔ σᶻ_1 σˣ_2
+define γ₁ ≔ σʸ_1
+define δ₁ ≔ σᶻ_1 σʸ_2
+define α₂ ≔ σᶻ_1 σᶻ_2 σˣ_3
+define β₂ ≔ σᶻ_1 σᶻ_2 σᶻ_3 σˣ_4
+define γ₂ ≔ σᶻ_1 σᶻ_2 σʸ_3
+define δ₂ ≔ σᶻ_1 σᶻ_2 σᶻ_3 σʸ_4
+define α₃ ≔ σᶻ_1 σᶻ_2 σᶻ_3 σᶻ_4 σˣ_5
+define β₃ ≔ σᶻ_1 σᶻ_2 σᶻ_3 σᶻ_4 σᶻ_5 σˣ_6
+define γ₃ ≔ σᶻ_1 σᶻ_2 σᶻ_3 σᶻ_4 σʸ_5
+define δ₃ ≔ σᶻ_1 σᶻ_2 σᶻ_3 σᶻ_4 σᶻ_5 σʸ_6
+define α₄ ≔ σᶻ_1 σᶻ_2 σᶻ_3 σᶻ_4 σᶻ_5 σᶻ_6 σˣ_7
+define β₄ ≔ σᶻ_1 σᶻ_2 σᶻ_3 σᶻ_4 σᶻ_5 σᶻ_6 σᶻ_7 σˣ_8
+define γ₄ ≔ σᶻ_1 σᶻ_2 σᶻ_3 σᶻ_4 σᶻ_5 σᶻ_6 σʸ_7
+define δ₄ ≔ σᶻ_1 σᶻ_2 σᶻ_3 σᶻ_4 σᶻ_5 σᶻ_6 σᶻ_7 σʸ_8
 
-define λ2_1 ≔ d_1 + d†_1
-define λ2_2 ≔ d_2 + d†_2
-define λ2_3 ≔ d_3 + d†_3
-define λ2_4 ≔ d_4 + d†_4
-
-define λ3_1 ≔ −i (c_1 − c†_1)
-define λ3_2 ≔ −i (c_2 − c†_2)
-define λ3_3 ≔ −i (c_3 − c†_3)
-define λ3_4 ≔ −i (c_4 − c†_4)
-
-define λ4_1 ≔ −i (d_1 − d†_1)
-define λ4_2 ≔ −i (d_2 − d†_2)
-define λ4_3 ≔ −i (d_3 − d†_3)
-define λ4_4 ≔ −i (d_4 − d†_4)
+define c₁ ≔ (α₁ + i γ₁) / 2
+define d₁ ≔ (β₁ + i δ₁) / 2
+define c₂ ≔ (α₂ + i γ₂) / 2
+define d₂ ≔ (β₂ + i δ₂) / 2
+define c₃ ≔ (α₃ + i γ₃) / 2
+define d₃ ≔ (β₃ + i δ₃) / 2
+define c₄ ≔ (α₄ + i γ₄) / 2
+define d₄ ≔ (β₄ + i δ₄) / 2
 
 -- Eq. (8): link operators U_{ij}
-define U₁₂ ≔ λ1_1 λ3_2
-define U₂₃ ≔ λ2_2 λ4_3
-define U₃₄ ≔ −λ3_3 λ1_4
-define U₄₁ ≔ −λ4_4 λ2_1
+define U₁₂ ≔ α₁ γ₂
+define U₂₃ ≔ β₂ δ₃
+define U₃₄ ≔ −γ₃ α₄
+define U₄₁ ≔ −δ₄ β₁
 
 -- Eq. (9): plaquette flux operator F_p
 define F_maj ≔ U₁₂ U₂₃ U₃₄ U₄₁
 
 -- Local Z2 gauge operators D_k = (-1)^{n_{1,k} + n_{2,k}} = λ_{1,k} λ_{2,k} λ_{3,k} λ_{4,k}
-define D₁ ≔ (1 − 2 c†_1 c_1) (1 − 2 d†_1 d_1)
-define D₂ ≔ (1 − 2 c†_2 c_2) (1 − 2 d†_2 d_2)
-define D₃ ≔ (1 − 2 c†_3 c_3) (1 − 2 d†_3 d_3)
-define D₄ ≔ (1 − 2 c†_4 c_4) (1 − 2 d†_4 d_4)
+define D₁ ≔ α₁ β₁ γ₁ δ₁
+define D₂ ≔ α₂ β₂ γ₂ δ₂
+define D₃ ≔ α₃ β₃ γ₃ δ₃
+define D₄ ≔ α₄ β₄ γ₄ δ₄
 
-claim  D₁ = λ1_1 λ2_1 λ3_1 λ4_1
-claim  λ1_1 λ1_1 = 1
-claim  [λ1_1, λ2_1]₊ = 0
+claim  D₁ = (1 − 2 c₁† c₁) (1 − 2 d₁† d₁)
+claim  α₁ α₁ = 1
+claim  [α₁, β₁]₊ = 0
 claim  U₁₂ U₁₂ = −1
 claim  U₁₂† = −U₁₂
 claim  [U₁₂, U₂₃] = 0
 claim  [U₂₃, U₃₄] = 0
 claim  [U₃₄, U₄₁] = 0
 claim  [U₄₁, U₁₂] = 0
-claim  F_maj : Hermitian
+claim  F_maj† = F_maj
 claim  F_maj F_maj = 1
 claim  [U₁₂, F_maj] = 0
 claim  [D₁, F_maj] = 0
@@ -67,16 +72,16 @@ define Π₃ ≔ (1 + D₃) / 2
 define Π₄ ≔ (1 + D₄) / 2
 define Π  ≔ Π₁ Π₂ Π₃ Π₄
 
-define b₁ ≔ c_1 d_1
-define b₂ ≔ c_2 d_2
-define b₃ ≔ c_3 d_3
-define b₄ ≔ c_4 d_4
+define b₁ ≔ c₁ d₁
+define b₂ ≔ c₂ d₂
+define b₃ ≔ c₃ d₃
+define b₄ ≔ c₄ d₄
 
 define τy₁ ≔ i (b₁ − b₁†)
 define τx₂ ≔ b₂ + b₂†
 define τy₃ ≔ i (b₃ − b₃†)
 define τx₄ ≔ b₄ + b₄†
 
-claim  τy₁ = i λ1_1 λ2_1 Π₁
-claim  τx₂ = i λ1_2 λ4_2 Π₂
+claim  τy₁ = i α₁ β₁ Π₁
+claim  τx₂ = i α₂ δ₂ Π₂
 claim  F_maj Π = τy₁ τx₂ τy₃ τx₄

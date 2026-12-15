@@ -1,0 +1,20 @@
+model  Oscillator intertwiner for rotating and counterrotating couplings
+
+given  Λ : open chain of 2 sites
+given  a : boson on vertices(Λ)
+given  c : fermion on vertices(Λ)
+given  ω, Δ, g : real number
+
+define E ≔ c†_2 c_2 (1 − c†_1 c_1)
+define G ≔ c†_1 c_1 (1 − c†_2 c_2)
+define R ≔ c†_2 c_1
+define N ≔ a†_1 a_1
+define A ≔ a†_1 E + a_1 G
+define H ≔ ω N + Δ (E − G) / 2 + g (a_1 R + a†_1 R†)
+define K ≔ ω N + (Δ − 2 ω) (E − G) / 2 + g (a†_1 R + a_1 R†)
+
+claim  H : Hamiltonian
+claim  K : Hamiltonian
+claim  A H = K A
+claim  A† A = N (E + G) + E
+claim  [H, N + E] = 0 and [K, N + G] = 0

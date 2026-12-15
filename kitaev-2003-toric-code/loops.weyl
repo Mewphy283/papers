@@ -1,0 +1,24 @@
+model  Noncontractible loops of the toric code
+
+given  Λ : open chain of 8 sites
+given  σ : qubit on vertices(Λ)
+
+define A₁ ≔ σˣ_1 σˣ_2 σˣ_5 σˣ_7
+define B₁ ≔ σᶻ_1 σᶻ_3 σᶻ_5 σᶻ_6
+define A₂ ≔ σˣ_2 σˣ_1 σˣ_6 σˣ_8
+define B₂ ≔ σᶻ_2 σᶻ_4 σᶻ_6 σᶻ_5
+define A₃ ≔ σˣ_3 σˣ_4 σˣ_7 σˣ_5
+define B₃ ≔ σᶻ_3 σᶻ_1 σᶻ_7 σᶻ_8
+define A₄ ≔ σˣ_4 σˣ_3 σˣ_8 σˣ_6
+define B₄ ≔ σᶻ_4 σᶻ_2 σᶻ_8 σᶻ_7
+define H ≔ −A₁ − A₂ − A₃ − A₄ − B₁ − B₂ − B₃ − B₄
+define L ≔ σᶻ_1 σᶻ_2
+define M ≔ σᶻ_5 σᶻ_7
+define U ≔ σˣ_1 σˣ_3
+define V ≔ σˣ_5 σˣ_6
+
+claim  A₁ A₂ A₃ A₄ = 1 and B₁ B₂ B₃ B₄ = 1
+claim  [A₁ + A₂ + A₃ + A₄, B₁ + B₂ + B₃ + B₄] = 0
+claim  [H, L] = 0 and [H, M] = 0 and [H, U] = 0 and [H, V] = 0
+claim  [L, U]₊ = 0 and [M, V]₊ = 0
+claim  [L, V] = 0 and [M, U] = 0

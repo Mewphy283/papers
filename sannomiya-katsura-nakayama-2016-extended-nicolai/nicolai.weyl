@@ -1,0 +1,26 @@
+model  Extended Nicolai model on a six-site ring
+
+given  Λ : ring of 6 sites
+given  c : fermion on vertices(Λ)
+given  g : real number
+
+define A ≔ c_1 + c_3 + c_5
+define B ≔ c_1 c†_2 c_3 + c_3 c†_4 c_5 + c_5 c†_6 c_1
+define Q ≔ g A + B
+define T ≔ −c†_1 c_2 + c†_2 c_3 − c†_3 c_4 + c†_4 c_5 − c†_5 c_6 + c†_6 c_1
+define n₁ ≔ c†_1 c_1
+define n₂ ≔ c†_2 c_2
+define n₃ ≔ c†_3 c_3
+define n₄ ≔ c†_4 c_4
+define n₅ ≔ c†_5 c_5
+define n₆ ≔ c†_6 c_6
+define C ≔ n₂ + n₄ + n₆ + n₁ n₃ + n₃ n₅ + n₅ n₁ − n₁ n₂ − n₂ n₃ − n₃ n₄ − n₄ n₅ − n₅ n₆ − n₆ n₁
+define R ≔ c†_2 c†_5 c_1 c_4 + c†_4 c†_1 c_3 c_6 + c†_6 c†_3 c_5 c_2
+define H ≔ 3 g g + g (T + T†) + C + R + R†
+define N ≔ Σ_i c†_i c_i
+
+claim  Q Q = 0
+claim  [Q, Q†]₊ = H
+claim  [N, Q] = −Q
+claim  [H, Q] = 0
+claim  [H, N] = 0

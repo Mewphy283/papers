@@ -1,0 +1,19 @@
+model  Five open-chain generators with unit couplings
+
+given  Λ : open chain of 7 sites
+given  σ : qubit on vertices(Λ)
+given  u, v : real number
+
+define A ≔ σᶻ_1 σᶻ_2 σˣ_3
+define B ≔ σᶻ_2 σᶻ_3 σˣ_4
+define C ≔ σᶻ_3 σᶻ_4 σˣ_5
+define D ≔ σᶻ_4 σᶻ_5 σˣ_6
+define E ≔ σᶻ_5 σᶻ_6 σˣ_7
+define H ≔ A + B + C + D + E
+define Q ≔ A D + A E + B E
+define T ≔ 1 − u H + u u Q
+define W ≔ 1 − v H + v v Q
+
+claim  [H, Q] = 0
+claim  [T, W] = 0
+claim  T (1 + u H + u u Q) = 1 − 5 u u + 3 u u u u

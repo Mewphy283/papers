@@ -1,0 +1,18 @@
+model  Periodic PXP scar from six alternating B and C tensors
+
+given  Λ : ring of 6 sites
+given  σ : qubit on vertices(Λ)
+
+define P₁ ≔ (1 + σᶻ_1) / 2
+define P₂ ≔ (1 + σᶻ_2) / 2
+define P₃ ≔ (1 + σᶻ_3) / 2
+define P₄ ≔ (1 + σᶻ_4) / 2
+define P₅ ≔ (1 + σᶻ_5) / 2
+define P₆ ≔ (1 + σᶻ_6) / 2
+define H ≔ P₆ σˣ_1 P₂ + P₁ σˣ_2 P₃ + P₂ σˣ_3 P₄ + P₃ σˣ_4 P₅ + P₄ σˣ_5 P₆ + P₅ σˣ_6 P₁
+define V ≔ P₁ P₂ P₃ P₄ P₅ P₆
+define Ψ ≔ (σˣ_1 − σˣ_2 + σˣ_3 − σˣ_4 + σˣ_5 − σˣ_6 − 2 σˣ_1 σˣ_3 σˣ_5 + 2 σˣ_2 σˣ_4 σˣ_6) V
+
+claim  H : Hermitian
+claim  H Ψ = 0
+claim  Ψ† Ψ = 14 V

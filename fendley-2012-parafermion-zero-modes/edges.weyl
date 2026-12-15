@@ -1,0 +1,26 @@
+model  Three clock sites at zero transverse field
+
+given  Λ : open chain of 6 sites
+given  χ : ℤ_3 parafermion on vertices(Λ)
+given  J : real number
+
+define ω ≔ χ_1 χ_2 χ†_1 χ†_2
+define τ₁ ≔ ω† χ†_1 χ_2
+define τ₂ ≔ ω† χ†_3 χ_4
+define τ₃ ≔ ω† χ†_5 χ_6
+define σ₁ ≔ χ_1
+define σ₂ ≔ τ₁† χ_3
+define σ₃ ≔ τ₂† τ₁† χ_5
+define T ≔ ω† (χ†_2 χ_3 + χ†_4 χ_5)
+define H ≔ −J (T + T†)
+define Q ≔ τ₁† τ₂† τ₃†
+
+claim  σ₁ τ₁ = ω τ₁ σ₁
+claim  T = σ₁† σ₂ + σ₂† σ₃
+
+claim  H : Hamiltonian
+claim  [H, χ_1] = 0 and [H, χ_6] = 0
+claim  [H, Q] = 0
+claim  Q Q Q = 1
+claim  Q χ_1 = ω χ_1 Q and Q χ_6 = ω χ_6 Q
+claim  χ_1 χ_6 = ω χ_6 χ_1

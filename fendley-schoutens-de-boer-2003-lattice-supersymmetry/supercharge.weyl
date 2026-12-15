@@ -1,0 +1,20 @@
+model  Hard-core fermions with two lattice supercharges
+
+given  Λ : open chain of 4 sites
+given  c : fermion on vertices(Λ)
+
+define A ≔ 1 − c†_1 c_1
+define B ≔ 1 − c†_2 c_2
+define C ≔ 1 − c†_3 c_3
+define D ≔ 1 − c†_4 c_4
+define Q ≔ c†_1 B + A c†_2 C + B c†_3 D + C c†_4
+define T ≔ c†_1 c_2 C + A c†_2 c_3 D + B c†_3 c_4
+define H ≔ T + T† + B + A C + B D + C
+define N ≔ Σ_i c†_i c_i
+
+claim  Q Q = 0
+claim  [N, Q] = Q
+claim  [Q, Q†]₊ = H
+claim  H : Hamiltonian
+claim  [H, Q] = 0
+claim  [H, c†_2 c_2 c†_3 c_3] = 0

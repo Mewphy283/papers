@@ -1,0 +1,17 @@
+model  Parity partners with pairing phase π and a central density interaction
+
+given  Λ : open chain of 4 sites
+given  c : fermion on vertices(Λ)
+given  t, U : real number
+
+define T ≔ c†_1 c_2 + c†_2 c_3 + c†_3 c_4
+define D ≔ c†_1 c†_2 + c†_2 c†_3 + c†_3 c†_4
+define H ≔ t (D + D† − T − T†) + U c†_2 c_2 c†_3 c_3
+define L ≔ i (c†_1 − c_1)
+define R ≔ c†_4 + c_4
+define P ≔ (1 − 2 c†_1 c_1) (1 − 2 c†_2 c_2) (1 − 2 c†_3 c_3) (1 − 2 c†_4 c_4)
+
+claim  H : Hamiltonian
+claim  [P, H] = 0 and [L, H] = 0 and [R, H] = 0
+claim  L L = 1 and R R = 1 and [L, R]₊ = 0
+claim  L (1 + P) L = 1 − P and R (1 + P) R = 1 − P

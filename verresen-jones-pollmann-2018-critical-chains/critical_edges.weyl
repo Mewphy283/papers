@@ -1,0 +1,17 @@
+model  Edge Majoranas at the transition between winding one and two
+
+given  Λ : open chain of 6 sites
+given  a, b : Majorana on vertices(Λ)
+
+define A ≔ i (b_1 a_2 + b_2 a_3 + b_3 a_4 + b_4 a_5 + b_5 a_6) / 2
+define B ≔ i (b_1 a_3 + b_2 a_4 + b_3 a_5 + b_4 a_6) / 2
+define H ≔ A + B
+define Q ≔ (a_1 + i b_6) / 2
+
+claim  H : Hamiltonian
+claim  [B, a_2] = 0 and [B, b_5] = 0
+claim  [H, a_2] = i b_1
+claim  [H, b_5] = −i a_6
+claim  [H, Q] = 0
+claim  Q Q = 0
+claim  [Q, Q†]₊ = 1

@@ -48,10 +48,13 @@ define EmptyP ≔ ((1 + σˣ_7) / 2) ((1 + σˣ_11) / 2) ((1 + σˣ_12) / 2) ((1
 
 claim Pp Pp = Pp
 claim Fp Fp Pp = Pp
-claim Lp Lp = Pp
+claim Zp Fp Lp = Pp
+claim Pp Lp = Lp
 claim BpGauge BpGauge = BpGauge
-claim BpSemion BpSemion = BpSemion
-claim (BpGauge + BpSemion) EmptyP = Pp EmptyP
+claim Lp Pp = Lp
+claim (Pp Pp − Pp Lp − Lp Pp + Zp Fp Lp) / 4 = BpSemion
+claim Fp EmptyP = EmptyP
+claim BpGauge + BpSemion = Pp + Zp Pp (1 − Fp) / 2
 claim BpGauge† = BpGauge
 claim BpSemion† = BpSemion
 claim [Qa, BpSemion] = 0

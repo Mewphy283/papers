@@ -1,0 +1,21 @@
+model  Gauge-invariant hopping loops with nearest and next-nearest bonds
+
+given  Λ : open chain of 4 sites
+given  χ : ℤ_3 parafermion on vertices(Λ)
+given  t, v : real number
+
+define ω ≔ χ_1 χ_2 χ†_1 χ†_2
+define A ≔ χ†_1 χ_2 + χ†_2 χ_3 + χ†_3 χ_4
+define B ≔ χ†_1 χ_3 + χ†_2 χ_4
+define T ≔ t A + v B
+define H ≔ T + T†
+define a ≔ χ_1
+define b ≔ ω† χ_2
+define c ≔ ω χ_3
+define d ≔ χ_4
+define V ≔ t ω (a† b + b† c + c† d) + v ω† (a† c + b† d)
+
+claim  H : Hamiltonian
+claim  V = T
+claim  (t ω) (t ω) (v ω†)† = t t v
+claim  [H, χ†_1 χ_2 χ†_3 χ_4] = 0

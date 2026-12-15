@@ -1,0 +1,30 @@
+model  Yang η pairing on the periodic two by two by two Hubbard lattice
+
+given  Λ : open chain of 8 sites
+given  c↑, c↓ : fermion on vertices(Λ)
+given  ε, W : real number
+
+define N ≔ Σ_i (c↑†_i c↑_i + c↓†_i c↓_i)
+define D ≔ Σ_i c↑†_i c↑_i c↓†_i c↓_i
+define X ≔ c↑†_1 c↑_2 + c↓†_1 c↓_2 + c↑†_3 c↑_4 + c↓†_3 c↓_4 + c↑†_5 c↑_6 + c↓†_5 c↓_6 + c↑†_7 c↑_8 + c↓†_7 c↓_8
+define Y ≔ c↑†_1 c↑_3 + c↓†_1 c↓_3 + c↑†_2 c↑_4 + c↓†_2 c↓_4 + c↑†_5 c↑_7 + c↓†_5 c↓_7 + c↑†_6 c↑_8 + c↓†_6 c↓_8
+define Z ≔ c↑†_1 c↑_5 + c↓†_1 c↓_5 + c↑†_2 c↑_6 + c↓†_2 c↓_6 + c↑†_3 c↑_7 + c↓†_3 c↓_7 + c↑†_4 c↑_8 + c↓†_4 c↓_8
+define A ≔ X + Y + Z
+define T ≔ ε (6 N − 2 (A + A†))
+define V ≔ 2 W D
+define H ≔ T + V
+define E ≔ c↑†_1 c↓†_1 − c↑†_2 c↓†_2 − c↑†_3 c↓†_3 + c↑†_4 c↓†_4 − c↑†_5 c↓†_5 + c↑†_6 c↓†_6 + c↑†_7 c↓†_7 − c↑†_8 c↓†_8
+
+define K ≔ (1 − 2 c↑†_1 c↑_1) (1 − 2 c↑†_2 c↑_2) (1 − 2 c↑†_3 c↑_3) (1 − 2 c↑†_4 c↑_4) (1 − 2 c↑†_5 c↑_5) (1 − 2 c↑†_6 c↑_6) (1 − 2 c↑†_7 c↑_7) (1 − 2 c↑†_8 c↑_8)
+define b ≔ K c↓_1
+
+claim  [c↑_1, b] = 0 and [c↑_1, b†] = 0
+claim  [K, X] = 0 and [K, Y] = 0 and [K, Z] = 0
+claim  [K, N] = 0 and [K, D] = 0
+claim  H : Hamiltonian
+claim  [E, E†] = N − 8
+claim  [N, E] = 2 E
+claim  [T, E] = 12 ε E
+claim  [V, E] = 2 W E
+claim  [H, E] = (12 ε + 2 W) E
+claim  [H, E E] = 2 (12 ε + 2 W) E E

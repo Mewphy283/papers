@@ -1,0 +1,22 @@
+model  PXP blockade and Néel state energy moments on a four-site ring
+
+given  Λ : ring of 4 sites
+given  σ : qubit on vertices(Λ)
+
+define P₁ ≔ (1 − σᶻ_1) / 2
+define P₂ ≔ (1 − σᶻ_2) / 2
+define P₃ ≔ (1 − σᶻ_3) / 2
+define P₄ ≔ (1 − σᶻ_4) / 2
+define H ≔ P₄ σˣ_1 P₂ + P₁ σˣ_2 P₃ + P₂ σˣ_3 P₄ + P₃ σˣ_4 P₁
+define C ≔ σᶻ_1 σᶻ_2 σᶻ_3 σᶻ_4
+define N ≔ (1 − P₁) P₂ (1 − P₃) P₄
+define M ≔ P₁ (1 − P₂) P₃ (1 − P₄)
+define V ≔ P₁ P₂ P₃ P₄
+
+claim  H : Hermitian
+claim  [H, (1 − P₁) (1 − P₂)] = 0
+claim  [H, C]₊ = 0
+claim  N H H N = 2 N
+claim  V H H V = 4 V
+claim  N H H H H N = 8 N
+claim  M H H H H N = 4 M σˣ_1 σˣ_2 σˣ_3 σˣ_4 N
